@@ -21,6 +21,7 @@ dependencies:
   flutter_bloc:
   google_fonts: ^6.2.1 # إضافة مكتبة google_fonts
   flutter_spinkit: ^5.2.0
+  image_picker: ^1.2.0
 
 dev_dependencies:
   flutter_test:

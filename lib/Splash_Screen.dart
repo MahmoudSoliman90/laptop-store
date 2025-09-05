@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:start_end_project/feature/Auth/view/screens/login.dart';
 
 import 'feature/home/view/screen/home_screen.dart';
 
@@ -22,13 +23,11 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
-    // إعداد Animation Controller واحد
     _controller = AnimationController(
       duration: const Duration(seconds: 3),
       vsync: this,
     )..repeat();
 
-    // إعداد Rotation Animation (0.0 إلى 1.0 مع توقيت 0.0-0.5)
     _rotationAnimation = Tween<double>(begin: -0.1, end: 0.1).animate(
       CurvedAnimation(
         parent: _controller,
@@ -36,7 +35,6 @@ class _SplashScreenState extends State<SplashScreen>
       ),
     );
 
-    // إعداد Scale Animation (0.0 إلى 1.0 مع توقيت 0.0-0.5)
     _scaleAnimation = Tween<double>(begin: 0.95, end: 1.05).animate(
       CurvedAnimation(
         parent: _controller,
@@ -44,7 +42,6 @@ class _SplashScreenState extends State<SplashScreen>
       ),
     );
 
-    // إعداد Fade Animation (0.0 إلى 1.0 مع توقيت 0.5-1.0)
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _controller,
@@ -52,12 +49,11 @@ class _SplashScreenState extends State<SplashScreen>
       ),
     );
 
-    // التنقل للـ HomeScreen بعد 3 ثواني
     Future.delayed(const Duration(seconds: 15), () {
       if (mounted) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => const Home()),
+          MaterialPageRoute(builder: (_) =>  Login()),
         );
       }
     });
@@ -88,7 +84,6 @@ class _SplashScreenState extends State<SplashScreen>
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // شعار التطبيق
               FadeTransition(
                 opacity: _fadeAnimation,
                 child: Text(
@@ -108,13 +103,12 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
               ),
               SizedBox(height: 20),
-              // صورة لاب توب بتأثير 3D
               AnimatedBuilder(
                 animation: _controller,
                 builder: (context, child) {
                   return Transform(
                     transform: Matrix4.identity()
-                      ..setEntry(3, 2, 0.001) // تأثير perspective
+                      ..setEntry(3, 2, 0.001)
                       ..rotateY(_rotationAnimation.value),
                     alignment: Alignment.center,
                     child: Transform.scale(
@@ -132,8 +126,8 @@ class _SplashScreenState extends State<SplashScreen>
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(20),
-                          child: Image.network(
-                            'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', // صورة placeholder للاب توب
+                          child: Image.asset(
+                            'assets/image/pngtree-computer-store-with-many-computers-and-displays-picture-image_2759015.jpg',
                             height: 250,
                             width: 250,
                             fit: BoxFit.cover,
@@ -155,11 +149,10 @@ class _SplashScreenState extends State<SplashScreen>
                 },
               ),
               SizedBox(height: 30),
-              // تأثير تحميل فخم
               SpinKitFadingCube(
                 color: Color(0xFF00E5FF),
                 size: 40.0,
-                controller: _controller, // استخدام الـ controller الموحد
+                controller: _controller,
               ),
             ],
           ),
